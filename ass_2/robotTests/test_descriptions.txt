@@ -1,0 +1,108 @@
+DEMO BLAZE WEBSITE AUTOMATION TEST CASES
+==========================================
+
+This document describes the automated test cases implemented for the Demo Blaze e-commerce website.
+
+TEST CASE 1: USER REGISTRATION
+-------------------------------
+Objective: Verify that new users can successfully register on the website
+
+Steps:
+1. Open Demo Blaze website (https://www.demoblaze.com)
+2. Click on "Sign up" link in the navigation bar
+3. Fill in the registration form:
+   - Username: newuser456
+   - Password: newpass456
+4. Click "Sign up" button
+5. Handle the success alert
+6. Verify registration was successful
+
+Expected Result: User account is created successfully and success message is displayed
+
+TEST CASE 2: USER LOGIN
+------------------------
+Objective: Verify that existing users can successfully log into their accounts
+
+Steps:
+1. Open Demo Blaze website
+2. Click on "Log in" link in the navigation bar
+3. Fill in the login form:
+   - Username: testuser123
+   - Password: testpass123
+4. Click "Log in" button
+5. Verify user is logged in by checking for "Welcome" message
+
+Expected Result: User is successfully logged in and welcome message is displayed
+
+TEST CASE 3: USER LOGOUT
+-------------------------
+Objective: Verify that logged-in users can successfully log out
+
+Steps:
+1. Open Demo Blaze website
+2. Log in with valid credentials (testuser123/testpass123)
+3. Verify user is logged in
+4. Click on "Log out" link
+5. Verify user is logged out
+
+Expected Result: User is successfully logged out and returned to the main page
+
+TEST CASE 4: PURCHASE PRODUCT
+------------------------------
+Objective: Verify complete end-to-end product purchase flow
+
+Steps:
+1. Open Demo Blaze website
+2. Log in with valid credentials
+3. Navigate to a product (Samsung galaxy s6)
+4. Click on the product to view details
+5. Click "Add to cart" button
+6. Handle the confirmation alert
+7. Navigate to cart
+8. Click "Place Order" button
+9. Fill in order form:
+   - Name: John Doe
+   - Country: Kazakhstan
+   - City: Almaty
+   - Credit Card: 1234567890123456
+   - Month: 12
+   - Year: 2025
+10. Click "Purchase" button
+11. Verify order success message
+
+Expected Result: Product is successfully added to cart and order is placed successfully
+
+TEST CASE 5: SEARCH AND FILTER PRODUCTS
+----------------------------------------
+Objective: Verify product search and filtering functionality
+
+Steps:
+1. Open Demo Blaze website
+2. Log in with valid credentials
+3. Navigate to "Phones" category
+4. Verify phones page is loaded
+5. Select "Samsung galaxy s6" product
+6. Verify product details are displayed correctly
+7. Verify product price is shown
+
+Expected Result: Product filtering works correctly and product details are displayed
+
+TECHNICAL IMPLEMENTATION DETAILS
+=================================
+
+Framework: Robot Framework with Selenium Library
+Browser: Chrome (with ChromeDriver)
+Test Data: Stored in testData.py
+Locators: Stored in locators.py
+Common Keywords: Stored in resources.robot
+
+Project Structure:
+- resources/
+  - locators.py (Web element selectors)
+  - testData.py (Test data and constants)
+  - resources.robot (Common keywords)
+- testCases/
+  - test.robot (Main test cases)
+
+Each test case is independent and can be run separately or as part of a test suite.
+All tests include proper setup and teardown to ensure clean test execution.
